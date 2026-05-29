@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=600, height=600, initial-scale=1.0, user-scalable=no">
+  <title>Beclipsed</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- TITLE SCREEN -->
+    <div id="title-screen" class="screen">
+      <div class="title-content">
+        <div class="title-gems">&#11088; &#9788; &#11088;</div>
+        <h1 class="title-name">BECLIPSED</h1>
+        <p class="title-sub">Align the Cosmos</p>
+        <div class="title-highscore" id="title-highscore"></div>
+        <button class="title-btn focusable" id="start-btn" data-title="start">Start Game</button>
+        <button class="title-btn focusable" id="mute-btn" data-title="mute">SFX: ON</button>
+        <button class="title-btn focusable" id="music-btn" data-title="music">Music: ON</button>
+        <div class="title-controls">
+          <span>Arrows Move &middot; Enter Select &middot; Esc Pause</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen" class="screen hidden">
+      <canvas id="game-canvas" width="600" height="600"></canvas>
+
+      <!-- Top HUD -->
+      <div id="hud-top" class="hud-bar hud-top">
+        <div class="hud-score">
+          <span class="hud-label">SCORE</span>
+          <span id="score-value" class="hud-value">0</span>
+        </div>
+        <div class="hud-level">
+          <span class="hud-label">LEVEL</span>
+          <span id="level-value" class="hud-value">1</span>
+        </div>
+        <div class="hud-combo" id="combo-display"></div>
+      </div>
+
+      <!-- Bottom progress bar -->
+      <div id="hud-bottom" class="hud-bar hud-bottom">
+        <span class="progress-label">NEXT LEVEL</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pause-overlay" class="pause-overlay hidden">
+        <div class="pause-content">
+          <h2>PAUSED</h2>
+          <button class="pause-btn focusable" data-action="resume">Resume</button>
+          <button class="pause-btn focusable danger" data-action="quit">Quit to Title</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div id="gameover-screen" class="screen hidden">
+      <div class="result-content">
+        <h1 class="result-title">GAME OVER</h1>
+        <div class="new-highscore hidden" id="new-highscore">NEW HIGH SCORE!</div>
+        <div class="result-stats">
+          <div class="result-stat">
+            <span class="result-label">Score</span>
+            <span class="result-value" id="result-score">0</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Level</span>
+            <span class="result-value" id="result-level">1</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">Best Chain</span>
+            <span class="result-value" id="result-cascade">0</span>
+          </div>
+        </div>
+        <div class="result-prompt">Press Enter to Play Again</div>
+      </div>
+    </div>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
